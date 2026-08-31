@@ -21,62 +21,8 @@
     "expenses": [4500, 5200, 4800, 6800, 8200, 8900, 3900],
     "profit": [13700, 17200, 15000, 21700, 25900, 32300, 17350]
   },
-  "employees": [
-    {
-      "id": "EMP-001",
-      "name": "Jackson 'Wolf' Vance",
-      "role": "Patron / CEO",
-      "sales_count": 142,
-      "total_sales": 52400,
-      "commission": 10480,
-      "status": "En service",
-      "badge": "Légende",
-      "avatar_icon": "fa-user-ninja"
-    },
-    {
-      "id": "EMP-002",
-      "name": "Sammie 'Red' Drake",
-      "role": "Gérant Général",
-      "sales_count": 118,
-      "total_sales": 44100,
-      "commission": 8820,
-      "status": "En service",
-      "badge": "Top Vendeur",
-      "avatar_icon": "fa-user-tie"
-    },
-    {
-      "id": "EMP-003",
-      "name": "Elena Rostova",
-      "role": "Barmaid Senior",
-      "sales_count": 96,
-      "total_sales": 38200,
-      "commission": 7640,
-      "status": "Hors service",
-      "badge": "Mixologue",
-      "avatar_icon": "fa-wine-glass-alt"
-    },
-    {
-      "id": "EMP-004",
-      "name": "Marcus Vane",
-      "role": "Chef de Sécurité",
-      "sales_count": 64,
-      "total_sales": 28900,
-      "commission": 5780,
-      "status": "En service",
-      "badge": "Garde d'Élite",
-      "avatar_icon": "fa-shield-alt"
-    },
-    {
-      "id": "EMP-005",
-      "name": "Chloe Bennett",
-      "role": "Barmaid Jr",
-      "sales_count": 48,
-      "total_sales": 21850,
-      "commission": 4370,
-      "status": "Hors service",
-      "badge": "Espoir",
-      "avatar_icon": "fa-cocktail"
-    }
+  "employees": []
+   
   ],
   "transactions": [
     {
