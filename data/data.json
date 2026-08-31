@@ -21,7 +21,12 @@
     "expenses": [4500, 5200, 4800, 6800, 8200, 8900, 3900],
     "profit": [13700, 17200, 15000, 21700, 25900, 32300, 17350]
   },
-  "employees": []
+  "employees": {
+  "employees": [],
+  "sales": [],
+  "transactions": [],
+  "company_bank": 0,
+  "black_money": 0
    
   }, 
   "transactions": [
