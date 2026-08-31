@@ -1,0 +1,175 @@
+{
+  "last_updated": "2025-02-23 22:30",
+  "company": {
+    "name": "The Hen House",
+    "subtitle": "Club & Speakeasy - Paleto Bay / Los Santos",
+    "currency": "$"
+  },
+  "kpis": {
+    "revenue": 185450,
+    "revenue_trend": "+14.2% cette semaine",
+    "expenses": 42300,
+    "expenses_trend": "-3.5% par rapport à S-1",
+    "net_profit": 143150,
+    "profit_trend": "+18.8% cette semaine",
+    "commissions": 28450,
+    "commissions_trend": "20% reversé aux employés"
+  },
+  "weekly_profit": {
+    "labels": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+    "revenue": [18200, 22400, 19800, 28500, 34100, 41200, 21250],
+    "expenses": [4500, 5200, 4800, 6800, 8200, 8900, 3900],
+    "profit": [13700, 17200, 15000, 21700, 25900, 32300, 17350]
+  },
+  "employees": [
+    {
+      "id": "EMP-001",
+      "name": "Jackson 'Wolf' Vance",
+      "role": "Patron / CEO",
+      "sales_count": 142,
+      "total_sales": 52400,
+      "commission": 10480,
+      "status": "En service",
+      "badge": "Légende",
+      "avatar_icon": "fa-user-ninja"
+    },
+    {
+      "id": "EMP-002",
+      "name": "Sammie 'Red' Drake",
+      "role": "Gérant Général",
+      "sales_count": 118,
+      "total_sales": 44100,
+      "commission": 8820,
+      "status": "En service",
+      "badge": "Top Vendeur",
+      "avatar_icon": "fa-user-tie"
+    },
+    {
+      "id": "EMP-003",
+      "name": "Elena Rostova",
+      "role": "Barmaid Senior",
+      "sales_count": 96,
+      "total_sales": 38200,
+      "commission": 7640,
+      "status": "Hors service",
+      "badge": "Mixologue",
+      "avatar_icon": "fa-wine-glass-alt"
+    },
+    {
+      "id": "EMP-004",
+      "name": "Marcus Vane",
+      "role": "Chef de Sécurité",
+      "sales_count": 64,
+      "total_sales": 28900,
+      "commission": 5780,
+      "status": "En service",
+      "badge": "Garde d'Élite",
+      "avatar_icon": "fa-shield-alt"
+    },
+    {
+      "id": "EMP-005",
+      "name": "Chloe Bennett",
+      "role": "Barmaid Jr",
+      "sales_count": 48,
+      "total_sales": 21850,
+      "commission": 4370,
+      "status": "Hors service",
+      "badge": "Espoir",
+      "avatar_icon": "fa-cocktail"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TX-9042",
+      "date": "2025-02-23 22:15",
+      "employee": "Jackson 'Wolf' Vance",
+      "client": "Loss Santos Syndicate",
+      "type": "Réservation Carré VIP",
+      "items": "3x Champagne Dom Pérignon, 2x Vodka Premium",
+      "amount": 12500,
+      "payment_method": "Virement Bancaire",
+      "status": "Validé"
+    },
+    {
+      "id": "TX-9041",
+      "date": "2025-02-23 21:40",
+      "employee": "Elena Rostova",
+      "client": "Lost MC Chapter",
+      "type": "Vente Bar Directe",
+      "items": "15x Bouteille Bourbon Prestige, 30x Bières Dark Wolf",
+      "amount": 4800,
+      "payment_method": "Espèces",
+      "status": "Validé"
+    },
+    {
+      "id": "TX-9040",
+      "date": "2025-02-23 20:55",
+      "employee": "Sammie 'Red' Drake",
+      "client": "Anonyme",
+      "type": "Vente Bar Directe",
+      "items": "4x Shot Rhum Vieux, 2x Cocktails Hen House Special",
+      "amount": 950,
+      "payment_method": "Espèces",
+      "status": "Validé"
+    },
+    {
+      "id": "TX-9039",
+      "date": "2025-02-23 20:10",
+      "employee": "Marcus Vane",
+      "client": "Gouvernement LS",
+      "type": "Prestation Traiteur Evénement",
+      "items": "Buffet Prestige & Open Bar 2h",
+      "amount": 18000,
+      "payment_method": "Facture Pro",
+      "status": "Validé"
+    },
+    {
+      "id": "TX-9038",
+      "date": "2025-02-23 19:30",
+      "employee": "Chloe Bennett",
+      "client": "Dave Miller",
+      "type": "Vente Bar Directe",
+      "items": "6x Bières Craft Hen, 1x Plateau Tapas",
+      "amount": 620,
+      "payment_method": "Carte Bancaire",
+      "status": "Validé"
+    },
+    {
+      "id": "TX-9037",
+      "date": "2025-02-23 18:15",
+      "employee": "Sammie 'Red' Drake",
+      "client": "Brasserie Paleto Ltd",
+      "type": "Réapprovisionnement Stock",
+      "items": "Achat 50x Fûts de Bière, 30x Caisses Bourbon",
+      "amount": -8500,
+      "payment_method": "Virement Bancaire",
+      "status": "Dépense"
+    },
+    {
+      "id": "TX-9036",
+      "date": "2025-02-23 17:00",
+      "employee": "Elena Rostova",
+      "client": "Vanilla Unicorn Club",
+      "type": "Partenariat / Sponsoring",
+      "items": "Co-organisation soirée Dark Forest Night",
+      "amount": 8000,
+      "payment_method": "Virement Bancaire",
+      "status": "Validé"
+    }
+  ],
+  "reports": {
+    "categories": [
+      { "name": "Ventes Bar & Cocktails", "percentage": 52, "amount": 96434 },
+      { "name": "Réservations VIP & Tables", "percentage": 28, "amount": 51926 },
+      { "name": "Événements & Privatisation", "percentage": 14, "amount": 25963 },
+      { "name": "Partenariats & Merch", "percentage": 6, "amount": 11127 }
+    ],
+    "monthly_summary": {
+      "month": "Février 2025",
+      "total_transactions": 542,
+      "avg_basket": 342,
+      "top_product": "Bourbon Prestige Hen House",
+      "best_day": "Samedi 22 Février ($41,200)"
+    }
+  }
+}

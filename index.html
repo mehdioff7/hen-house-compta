@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hen House — Dashboard Comptable Prestige</title>
+  
+  <!-- Fonts Google : Cinzel (Serif Prestige) & Inter (Sans-Serif Pro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Background Decorative Elements -->
+  <div class="bg-overlay"></div>
+
+  <div class="app-container">
+
+    <!-- Top Navigation Header -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <!-- Wolfhead Logo SVG -->
+        <div class="logo-wrapper">
+          <svg class="wolfhead-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5 L63 28 L90 22 L75 48 L95 68 L68 72 L50 95 L32 72 L5 68 L25 48 L10 22 L37 28 Z" fill="#111a13" stroke="#d9b878" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="50,15 58,32 78,28 66,48 80,62 58,65 50,85 42,65 20,62 34,48 22,28 42,32" fill="#0a0e0b" stroke="#e3a857" stroke-width="1.5"/>
+            <circle cx="38" cy="42" r="3" fill="#e3a857"/>
+            <circle cx="62" cy="42" r="3" fill="#e3a857"/>
+            <polygon points="50,52 44,60 56,60" fill="#d9b878"/>
+            <path d="M35 70 Q50 82 65 70" stroke="#d9b878" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">THE HEN HOUSE</h1>
+          <span class="brand-tagline">Club & Speakeasy — Comptabilité VIP</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu">
+        <button class="nav-tab active" data-target="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </button>
+        <button class="nav-tab" data-target="transactions">
+          <i class="fa-solid fa-receipt"></i> Transactions
+        </button>
+        <button class="nav-tab" data-target="reports">
+          <i class="fa-solid fa-file-invoice-dollar"></i> Rapports
+        </button>
+        <button class="nav-tab" data-target="employees">
+          <i class="fa-solid fa-users"></i> Employés
+        </button>
+      </nav>
+
+      <!-- Live Sync Status -->
+      <div class="nav-status">
+        <span class="pulse-indicator"></span>
+        <div class="status-info">
+          <span class="status-label">Discord Sync</span>
+          <span class="status-time" id="last-updated-time">Dernière MàJ: En chargement...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- SECTION 1: DASHBOARD -->
+      <section id="dashboard" class="tab-content active">
+        
+        <!-- KPIs Grid (4 Cards) -->
+        <div class="kpi-grid">
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Chiffre d'Affaires</span>
+              <div class="kpi-icon-wrapper">
+                <i class="fa-solid fa-vault"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpi-revenue">$0</div>
+            <div class="kpi-footer">
+              <span class="kpi-trend positive" id="kpi-revenue-trend">+0%</span>
+              <span class="kpi-subtitle">vs période précédente</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Dépenses & Stocks</span>
+              <div class="kpi-icon-wrapper">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpi-expenses">$0</div>
+            <div class="kpi-footer">
+              <span class="kpi-trend neutral" id="kpi-expenses-trend">0%</span>
+              <span class="kpi-subtitle">frais opérationnels</span>
+            </div>
+          </div>
+
+          <div class="kpi-card highlight">
+            <div class="kpi-header">
+              <span class="kpi-title">Profit Net</span>
+              <div class="kpi-icon-wrapper">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+            </div>
+            <div class="kpi-value gold-text" id="kpi-net-profit">$0</div>
+            <div class="kpi-footer">
+              <span class="kpi-trend positive" id="kpi-profit-trend">+0%</span>
+              <span class="kpi-subtitle">marge nette globale</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Commissions Équipe</span>
+              <div class="kpi-icon-wrapper">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpi-commissions">$0</div>
+            <div class="kpi-footer">
+              <span class="kpi-trend info" id="kpi-commissions-trend">20% fixe</span>
+              <span class="kpi-subtitle">distribué aux vendeurs</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dashboard Main Grid (Chart + Employee Leaderboard) -->
+        <div class="dashboard-grid">
+          
+          <!-- Left: Weekly Profit Line Chart -->
+          <div class="widget-box chart-widget">
+            <div class="widget-header">
+              <div class="widget-title">
+                <i class="fa-solid fa-chart-area"></i>
+                <h2>Évolution du Profit Hebdomadaire</h2>
+              </div>
+              <div class="widget-badge">Direct Live</div>
+            </div>
+            <div class="chart-container">
+              <canvas id="profitChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Top Employees Leaderboard -->
+          <div class="widget-box leaderboard-widget">
+            <div class="widget-header">
+              <div class="widget-title">
+                <i class="fa-solid fa-crown"></i>
+                <h2>Classement des Employés</h2>
+              </div>
+              <span class="widget-subtitle">Commissions de la semaine</span>
+            </div>
+            <div class="leaderboard-list" id="employee-leaderboard">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Widget: Recent Sales / Transactions -->
+        <div class="widget-box full-width">
+          <div class="widget-header">
+            <div class="widget-title">
+              <i class="fa-solid fa-list-check"></i>
+              <h2>Dernières Transactions Enregistrées</h2>
+            </div>
+            <button class="btn-link" onclick="switchTab('transactions')">Voir tout <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date & Heure</th>
+                  <th>Employé</th>
+                  <th>Client</th>
+                  <th>Type & Libellé</th>
+                  <th>Montant ($)</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="recent-sales-tbody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: TRANSACTIONS TAB -->
+      <section id="transactions" class="tab-content">
+        <div class="widget-box full-width">
+          <div class="widget-header filter-header">
+            <div class="widget-title">
+              <i class="fa-solid fa-receipt"></i>
+              <h2>Historique Complet des Transactions</h2>
+            </div>
+            <div class="table-actions">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="tx-search" placeholder="Rechercher un client, employé, ID...">
+              </div>
+              <select id="tx-filter" class="custom-select">
+                <option value="all">Tous les statuts</option>
+                <option value="Validé">Validé (Recettes)</option>
+                <option value="Dépense">Dépense (Achat stock)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Employé</th>
+                  <th>Client</th>
+                  <th>Catégorie</th>
+                  <th>Détail de la commande</th>
+                  <th>Paiement</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="full-transactions-tbody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: REPORTS TAB -->
+      <section id="reports" class="tab-content">
+        <div class="reports-grid">
+          <div class="widget-box">
+            <div class="widget-header">
+              <div class="widget-title">
+                <i class="fa-solid fa-pie-chart"></i>
+                <h2>Répartition des Revenus par Catégorie</h2>
+              </div>
+            </div>
+            <div class="chart-container pie-container">
+              <canvas id="categoryPieChart"></canvas>
+            </div>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-header">
+              <div class="widget-title">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h2>Synthèse Mensuelle</h2>
+              </div>
+            </div>
+            <div class="monthly-summary-details" id="monthly-summary-box">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: EMPLOYEES TAB -->
+      <section id="employees" class="tab-content">
+        <div class="widget-box full-width">
+          <div class="widget-header">
+            <div class="widget-title">
+              <i class="fa-solid fa-users-gear"></i>
+              <h2>Fiches Employés & Commissions Hen House</h2>
+            </div>
+          </div>
+          <div class="employee-cards-grid" id="full-employees-grid">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <i class="fa-solid fa-wolf-pack-battalion gold-text"></i> Hen House Accounting System — GTA RP Prestige
+        </div>
+        <div class="footer-info">
+          Hébergé de manière 100% statique sur GitHub Pages • Données synchronisées par Bot Discord Octokit
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Custom JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
